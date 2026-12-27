@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corporate IT Support &amp; Endpoint Troubleshooting Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="byline"><span>IT SUPPORT LAB</span><i>Yahya Mohamed</i></div>
+      <h1>Endpoint <em>Troubleshooting</em></h1>
+    </header>
+
+    <main>
+      <aside>
+        <h2>CONTENTS</h2>
+        <nav aria-label="Exercises"></nav>
+        <b id="count"></b>
+        <progress value="0" aria-label="Exercises documented"></progress>
+        <button id="export">Export notes (.md)</button>
+        <p id="saved" role="status"></p>
+        <p>
+          Use your own devices and test files. Leave passwords, email addresses, network
+          names and device IDs out of your notes.
+        </p>
+      </aside>
+
+      <article>
+        <section id="network">
+          <div class="tag">
+            <span class="topic">Wi-Fi &amp; DNS</span> /
+            <span class="kind">Hands-on check</span>
+          </div>
+          <h2>Is it Wi-Fi or DNS?</h2>
+          <p>
+            On a Wi-Fi laptop, check the Windows 11 edition under Settings → System →
+            About. Open Command Prompt. The checks below leave your network settings
+            alone.
+          </p>
+          <ol>
+            <li>
+              Run <code>netsh wlan show interfaces</code>. Note connected or disconnected
+              and signal quality only. If access is restricted, use Settings → Network
+              &amp; internet → Wi-Fi instead. Do not change privacy settings.
+            </li>
+            <li>
+              Run <code>ipconfig</code>. Look for an IPv4 address and default gateway on
+              the Wi-Fi adapter. Record presence only. A 169.254 address can indicate a
+              failure to obtain a lease.
+            </li>
+            <li>
+              Run <code>nslookup example.com</code>, then
+              <code>nslookup missing.invalid</code>. Compare an ordinary lookup with an
+              intentionally nonexistent domain. A negative response to the second query is
+              expected, not an outage. A timeout is different from a negative answer.
+            </li>
+            <li>
+              Open https://example.com in a browser. A DNS answer alone does not prove the
+              site loads. If both queries time out, compare another device on the same
+              network before blaming the laptop.
+            </li>
+          </ol>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows"
+            >
+              Microsoft • Wi-Fi support
+            </a>
+          <details class="screenshots">
+            <summary>Network checks · 4 screenshots</summary>
+            <figure>
+              <img src="screenshots/wifi.png" loading="lazy" alt="5 GHz Wi-Fi at 81% signal, with open authentication." />
+              <figcaption>5 GHz Wi-Fi at 81% signal, with open authentication.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/ipconfig.png" loading="lazy" alt="Wi-Fi adapter configuration. Network values are hidden." />
+              <figcaption>Wi-Fi adapter configuration. Network values are hidden.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/dns-success.png" loading="lazy" alt="IPv4 and IPv6 results for example.com." />
+              <figcaption>IPv4 and IPv6 results for example.com.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/dns-negative.png" loading="lazy" alt="The resolver returned a negative answer for missing.invalid." />
+              <figcaption>The resolver returned a negative answer for missing.invalid.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            Which lookup answered with an address? What did the other one tell you?
+            Note the Windows edition, signal, gateway and browser result too.
+          </p>
+        </section>
+
+        <section id="security" hidden>
+          <div class="tag">
+            <span class="topic">Endpoint security</span> /
+            <span class="kind">Hands-on check</span>
+          </div>
+          <h2>Is protection active?</h2>
+          <ol>
+            <li>
+              Open Windows Security → Virus &amp; threat protection. Check the active
+              provider and any outstanding warnings. If another antivirus manages
+              protection, do not assume the device is unprotected.
+            </li>
+            <li>
+              Open Firewall &amp; network protection. Read the status for the active
+              profile.
+            </li>
+            <li>
+              Check Settings → Windows Update for pending work. Search Settings for Device
+              encryption or Manage BitLocker. If unavailable, record unknown. Never view
+              or copy recovery keys.
+            </li>
+            <li>
+              Document what needs review. Do not disable security tools, install updates
+              or change encryption. Escalate unexpected protection alerts to the
+              responsible administrator.
+            </li>
+          </ol>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://support.microsoft.com/en-us/windows/security/windows-security/stay-protected-with-the-windows-security-app"
+            >
+              Microsoft • Windows Security
+            </a>
+          <details class="screenshots">
+            <summary>Windows security checks · 4 screenshots</summary>
+            <figure>
+              <img src="screenshots/antivirus.png" loading="lazy" alt="Windows Security reported no current threats and suggested a recovery option." />
+              <figcaption>Windows Security reported no current threats and suggested a recovery option.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/firewall.png" loading="lazy" alt="All three firewall profiles were on. Private was active." />
+              <figcaption>All three firewall profiles were on. Private was active.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/updates.png" loading="lazy" alt="Windows reported it was current and offered an additional update." />
+              <figcaption>Windows reported it was current and offered an additional update.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/encryption.png" loading="lazy" alt="Device encryption was on." />
+              <figcaption>Device encryption was on.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            What did Windows flag, if anything? Include the antivirus provider, active
+            firewall profile, updates and encryption. Write “unknown” for anything you
+            couldn’t verify.
+          </p>
+        </section>
+
+        <section id="sharing" hidden>
+          <div class="tag">
+            <span class="topic">Drive permissions</span> /
+            <span class="kind">Hands-on check</span>
+          </div>
+          <h2>Can a reviewer see the brief without editing it?</h2>
+          <ol>
+            <li>
+              In Google Drive create a blank document in a private location called Studio
+              Test Brief. Add fictional text only. Set General access to Restricted.
+            </li>
+            <li>
+              Open the link in a separate browser profile signed in to another account you
+              control. Confirm access is denied. Do not use a shared parent folder.
+            </li>
+            <li>
+              From the owner account, grant the second account Viewer. Refresh in the
+              second profile. Verify it opens but cannot edit the original.
+            </li>
+            <li>
+              Revoke that permission. Reopen the link in a new session as the second
+              account and confirm denial. Remove the test document when finished. Do not
+              bypass organizational sharing restrictions.
+            </li>
+          </ol>
+          <p>
+            Personal Drive tests the same basic sharing workflow, not Workspace
+            administration. With no second account, record a partial test instead of
+            claiming success.
+          </p>
+          <p>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://support.google.com/drive/answer/7166529"
+              >
+                Google • Drive sharing
+              </a>
+          </p>
+          <details class="screenshots">
+            <summary>Drive permissions · 2 screenshots</summary>
+            <figure>
+              <img src="screenshots/restricted.png" loading="lazy" alt="General access was restricted to authorized accounts." />
+              <figcaption>General access was restricted to authorized accounts.</figcaption>
+            </figure>
+            <figure>
+              <img src="screenshots/denied.png" loading="lazy" alt="The second account could not open the file before Viewer access was granted." />
+              <figcaption>The second account could not open the file before Viewer access was granted.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            What could the second account do before, during and after sharing? Note
+            the account type and whether you deleted the test file. Leave out names
+            and links.
+          </p>
+        </section>
+
+        <section id="onboarding" hidden>
+          <div class="tag">
+            <span class="topic">New hire setup</span> /
+            <span class="kind">Simulation</span>
+          </div>
+          <h2>REQ-101 · Video editor starts Monday</h2>
+          <p>
+            A manager requests a laptop, editing software and access to a client folder
+            for a new editor. The asset is LAB-07. The folder owner has not approved
+            access.
+          </p>
+          <p>
+            Write a mock handoff checklist. Separate what can be prepared from what needs
+            approval. Choose who owns the next step.
+          </p>
+          <details>
+            <summary>Handoff checklist</summary>
+            <p>
+              Confirm the approved request, start date and role. Record LAB-07, assignee
+              and handoff. Prepare enrollment, updates, encryption, licensed apps and a
+              sign-in test. Verify MFA with the user, never collect a code. Keep client
+              access pending until the owner approves a specific role. Test access with
+              the user and record acceptance. For offboarding, coordinate access removal,
+              file ownership and equipment return under policy.
+            </p>
+          </details>
+          <details class="screenshots">
+            <summary>Simulation prompt · 1 screenshot</summary>
+            <figure>
+              <img src="screenshots/onboarding.png" loading="lazy" alt="REQ-101: Preparing a laptop while waiting for folder approval." />
+              <figcaption>REQ-101: Preparing a laptop while waiting for folder approval.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            What can you have ready by Monday? Note the asset, the approval you’re
+            waiting for and who’ll follow up. How will you check the setup with the
+            editor?
+          </p>
+        </section>
+
+        <section id="access" hidden>
+          <div class="tag">
+            <span class="topic">Incident resolution</span> /
+            <span class="kind">Simulation</span>
+          </div>
+          <h2>INC-102 · The client review starts in 20 minutes</h2>
+          <p>
+            A designer can open other Drive files but gets Access denied on the campaign
+            brief. The owner confirms the correct work account should have Viewer access.
+            In this simulation the designer is signed into a personal account.
+          </p>
+          <p>Write a ticket and a short employee update. Do not make the file public.</p>
+          <details>
+            <summary>What fixed it</summary>
+            <p>
+              Prioritize by deadline and impact. Verify the account and exact file, switch
+              to the approved work profile, reopen the link and have the designer confirm
+              the file opens. Document resolution without expanding access. Example: “You
+              were opening the link from a different Google account. Can you confirm the
+              brief opens from your work profile now?”
+            </p>
+          </details>
+          <details class="screenshots">
+            <summary>Simulation prompt · 1 screenshot</summary>
+            <figure>
+              <img src="screenshots/access.png" loading="lazy" alt="INC-102: A designer opened the brief with a personal account." />
+              <figcaption>INC-102: A designer opened the brief with a personal account.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            Write the ticket and a quick reply to the designer. What fixed it, and how
+            did you know?
+          </p>
+        </section>
+
+        <section id="escalation" hidden>
+          <div class="tag">
+            <span class="topic">Escalation</span> / <span class="kind">Simulation</span>
+          </div>
+          <h2>INC-103 · Multiple Macs cannot load Adobe Libraries</h2>
+          <p>
+            Three editors are blocked before delivery. Local files open and ordinary
+            websites work. The same library fails on several managed Macs. No confirmed
+            cause yet. Write an escalation and a message for the editors.
+          </p>
+          <details>
+            <summary>When to escalate</summary>
+            <p>
+              Check service health, affected users, account profiles and whether the
+              library opens on the web. Preserve unsaved work. Escalate to the application
+              or endpoint team with start time, scope, error, app versions and checks.
+              Avoid speculative reinstalls or profile removal. Offer an approved local
+              copy only if current and authorized. Keep ownership of updates and set a
+              time for the next one. Resolve only after a successful retest.
+            </p>
+          </details>
+          <details class="screenshots">
+            <summary>Simulation prompt · 1 screenshot</summary>
+            <figure>
+              <img src="screenshots/escalation.png" loading="lazy" alt="INC-103: Three editors could not load the same library." />
+              <figcaption>INC-103: Three editors could not load the same library.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            What do the three Macs have in common? Tell the next tech what’s still
+            unknown. Give the editors a safe option and a time you’ll check back.
+          </p>
+        </section>
+
+        <section id="runbook" hidden>
+          <div class="tag">
+            <span class="topic">Support runbook</span> /
+            <span class="kind">Research only</span>
+          </div>
+          <h2>macOS, Adobe and ticket handling</h2>
+          <p>
+            Read each linked vendor page. This is a reference guide, not a claim of
+            administrator access.
+          </p>
+          <h3>macOS | Slow transfer</h3>
+          <p>
+            Compare one file versus all files, one device versus the whole office. Check
+            space, connection and destination permissions. If Wi-Fi is suspect, hold
+            Option while clicking Wi-Fi and open Wireless Diagnostics. Preserve reports
+            privately. Retest a small non-sensitive file before retrying a large transfer.
+          </p>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://support.apple.com/guide/mac-help/mchlf4de377f/mac"
+            >
+              Apple guide
+            </a>
+          <h3>Adobe Creative Cloud | Library unavailable</h3>
+          <p>
+            Save work. Verify the signed-in account, library access, Creative Cloud
+            desktop app and connectivity. Check whether the issue follows the account or
+            the machine. Restart affected apps when safe and retest. Escalate recurring
+            failures with version and sanitized error text.
+          </p>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://helpx.adobe.com/creative-cloud/apps/troubleshoot/library-and-file-management-issues/error-access-library-panel.html"
+            >
+              Adobe guide
+            </a>
+          <h3>Freshservice | What goes in the ticket?</h3>
+          <p>
+            Record requester, business impact, urgency, category and owner. Use public
+            replies for updates and private notes for diagnostics. Keep active work open.
+            For pending work, document the dependency and next follow-up. Record the fix
+            and verify the outcome before closure according to local policy.
+          </p>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://support.freshservice.com/support/solutions/articles/50000011843-manage-service-desk-tickets"
+            >
+              Freshservice guide
+            </a>
+          <details class="screenshots">
+            <summary>Research worksheet · 1 screenshot</summary>
+            <figure>
+              <img src="screenshots/runbook.png" loading="lazy" alt="Reference notes for macOS, Adobe and Freshservice. Not a live support console." />
+              <figcaption>Reference notes for macOS, Adobe and Freshservice. Not a live support console.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            Pick one useful detail from each guide that you’d want handy on a support
+            call.
+          </p>
+        </section>
+
+        <section id="identity" hidden>
+          <div class="tag">
+            <span class="topic">Device &amp; identity</span> /
+            <span class="kind">Research only</span>
+          </div>
+          <h2>Mosyle, Microsoft Intune and Entra ID</h2>
+          <h3>Mosyle | Mac missing an app</h3>
+          <p>
+            In an authorized environment, compare enrollment, last contact, assigned app
+            scope and license availability. Ask an admin to review deployment failures. Do
+            not remove management profiles. Confirm the user can launch the app. The
+            public overview describes capabilities, not a tested console workflow.
+          </p>
+          <a target="_blank" rel="noopener noreferrer" href="https://business.mosyle.com/"
+            >
+              Mosyle overview
+            </a>
+          <h3>Intune | Device access blocked</h3>
+          <p>
+            Have the user review the device in Company Portal and check access. Identify
+            the specific unmet policy before recommending a fix. Recheck after the
+            approved remediation. Refer stale status to the device administrator.
+          </p>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://learn.microsoft.com/en-us/intune/intune-service/user-help/check-device-access-windows-cpapp"
+            >
+              Microsoft guide
+            </a>
+          <h3>Entra ID | Sign-in denied</h3>
+          <p>
+            Verify identity under policy. Collect time, app, error code and correlation ID
+            privately. An authorized admin can review sign-in logs to distinguish
+            authentication failure from access policy. Never bypass MFA. Verify a fresh
+            sign-in after the approved fix.
+          </p>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"
+            >
+              Microsoft guide
+            </a>
+          <p>Keep lab observations separate from procedures you’ve only read about.</p>
+          <details class="screenshots">
+            <summary>Research worksheet · 1 screenshot</summary>
+            <figure>
+              <img src="screenshots/identity.png" loading="lazy" alt="Device and identity research, not a live admin session." />
+              <figcaption>Device and identity research, not a live admin session.</figcaption>
+            </figure>
+          </details>
+
+          <hr />
+          <strong class="notes-title">Field notes</strong>
+          <p class="prompt">
+            What would make you check the laptop first? What would point you toward
+            the account? Include a note from each vendor page.
+          </p>
+        </section>
+        <textarea id="note" aria-label="Field notes"></textarea>
+        <footer>
+          <select id="status" aria-label="Progress">
+            <option>Not started</option>
+            <option>Partial / blocked</option>
+            <option>Completed</option>
+          </select>
+          <button class="primary" id="next">Next exercise →</button>
+        </footer>
+        <p id="notice" role="status"></p>
+      </article>
+    </main>
+  </body>
+</html>
