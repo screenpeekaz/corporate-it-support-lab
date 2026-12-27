@@ -10,8 +10,8 @@ I used my Windows laptop and two Google accounts for this. One thing that caught
 
 ## Trying it out
 
-Download the repo, unzip it and open `index.html`. No installs.
+Download the repo, unzip it and open `index.html`.
 
-The fields start out blank. Pick an exercise, jot down what happened and mark it complete. If the counter doesn't move, check that you actually wrote something in the notes box.
+Pick an exercise, jot down what happened and mark it complete.
 
-The notes stay in that browser. Hit **Export notes** if you want a copy to take with you.
+Hit **Export notes** if you want a copy 
